@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Youth Check-Up</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f4f8; /* Soft blue background */
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #4CAF50; /* Church green */
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+        input[type="text"], button {
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .message-box {
+            background-color: #e8f5e9; /* Light green for messages */
+            border: 1px solid #4CAF50;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+        .error {
+            color: #f44336; /* Red for errors */
+            margin-bottom: 15px;
+        }
+    </style>
+    </head>
+<body>
+    <div class="container">
+        <h1>📞 Youth Group Check-Up</h1>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form method="POST">
+            <label for="phone">Enter Your Phone Number:</label>
+            <input type="text" id="phone" name="phone" required>
+            <button type="submit">Find My Partner</button>
+        </form>
+        <p><a href="{{ url_for('admin_login') }}">Admin Login</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <a href="{{ url_for('admin_logout') }}">Logout</a>
+    <h2>Attendance Records</h2>
+    <table border="1">
+        <tr>
+            <th>Timestamp</th>
+            <th>Week</th>
+            <th>Phone</th>
+            <th>Name</th>
+            <th>Gender</th>
+            <th>Assigned Phone</th>
+            <th>Assigned Name</th>
+            <th>Contacted Last Week</th>
+        </tr>
+        {% for row in attendance_rows %}
+        <tr>
+            <td>{{ row.timestamp }}</td>
+            <td>{{ row.week }}</td>
+            <td>{{ row.phone }}</td>
+            <td>{{ row.name }}</td>
+            <td>{{ row.gender }}</td>
+            <td>{{ row.assigned_phone }}</td>
+            <td>{{ row.assigned_name }}</td>
+            <td>{{ row.contacted_last_week }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
